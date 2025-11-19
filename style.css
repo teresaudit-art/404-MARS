@@ -1,0 +1,194 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  font-family: "Orbitron", sans-serif;
+  background: black;
+  overflow: hidden;
+}
+
+#ship-window {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  border: 14px solid rgba(120, 160, 200, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 0 60px rgba(0, 150, 255, 0.3) inset;
+}
+
+/* FONDO ESTRELLAS CANVAS */
+#spaceCanvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+/* GIFs decorativos */
+.gif {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.85;
+  animation-timing-function: linear;
+}
+
+/* Asteroides */
+.asteroid {
+  width: 140px;
+  animation-name: drift;
+  animation-duration: 14s;
+  animation-iteration-count: infinite;
+}
+
+/* Astronauta */
+.astronaut {
+  width: 200px;
+  animation-name: floaty;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+}
+
+/* OVNI */
+.ufo {
+  width: 180px;
+  animation-name: glide;
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+}
+
+/* Animaciones */
+@keyframes drift {
+  from {
+    transform: translate(120vw, -20vh) rotate(0deg);
+  }
+  to {
+    transform: translate(-40vw, 80vh) rotate(360deg);
+  }
+}
+
+@keyframes floaty {
+  0% {
+    transform: translate(20vw, 10vh);
+  }
+  50% {
+    transform: translate(25vw, 20vh) rotate(7deg);
+  }
+  100% {
+    transform: translate(20vw, 10vh);
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translate(110vw, 40vh);
+  }
+  to {
+    transform: translate(-40vw, 30vh);
+  }
+}
+
+/* Marte */
+#mars {
+  position: absolute;
+  width: 8vw;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  transition: transform 4s ease, opacity 3s ease;
+}
+
+/* --- Consola --- */
+
+#console-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.console-inner {
+  width: min(900px, 95%);
+  background: rgba(0, 20, 40, 0.6);
+  border: 1px solid #62faff44;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+  color: #d6ffff;
+}
+
+.title {
+  font-family: "Bungee";
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  text-align: center;
+  text-shadow: 0 0 8px #4bfaff;
+}
+
+.mission-card {
+  background: rgba(0, 10, 30, 0.4);
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+label {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #6cf1ff55;
+  border-radius: 6px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #80ffff66;
+  background: rgba(90, 255, 255, 0.07);
+  color: #d2ffff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.result {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+/* Impacto */
+@keyframes shake {
+  0% {
+    transform: translate(0);
+  }
+  50% {
+    transform: translate(10px, -10px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.impact {
+  animation: shake 0.08s infinite;
+}
+
+.whiteout {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}

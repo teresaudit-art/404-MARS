@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Error 404 – Nave Espacial</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Bungee&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Ventana de la nave -->
+    <div id="ship-window">
+      <canvas id="spaceCanvas"></canvas>
+
+      <!-- GIFs en el fondo -->
+      <img src="assets/gifs/asteroid.gif" class="gif asteroid" id="asteroid1" />
+      <img src="assets/gifs/asteroid.gif" class="gif asteroid" id="asteroid2" />
+      <img src="assets/gifs/astronaut.gif" class="gif astronaut" id="astro1" />
+      <img src="assets/gifs/ufo.gif" class="gif ufo" id="ufo1" />
+
+      <!-- Marte GIF / IMG -->
+      <img src="assets/gifs/mars.gif" id="mars" alt="Marte animado" />
+    </div>
+
+    <!-- Consola de error -->
+    <div id="console-overlay">
+      <div class="console-inner">
+        <h1 class="title">⚠ ERROR 404 – NAVE DESORIENTADA ⚠</h1>
+        <p class="subtitle">
+          Responde correctamente para recuperar el control.
+        </p>
+
+        <form id="quizForm">
+          <div class="mission-card">
+            <h2>Pregunta 1</h2>
+            <p class="qtext">
+              ¿Cuál es el planeta más grande del Sistema Solar?
+            </p>
+            <div class="options">
+              <label><input type="radio" name="q1" value="a" /> Marte</label>
+              <label><input type="radio" name="q1" value="b" /> Júpiter</label>
+              <label><input type="radio" name="q1" value="c" /> Venus</label>
+            </div>
+            <p class="feedback" data-for="q1"></p>
+          </div>
+
+          <div class="mission-card">
+            <h2>Pregunta 2</h2>
+            <p class="qtext">¿Qué es una supernova?</p>
+            <div class="options">
+              <label
+                ><input type="radio" name="q2" value="a" /> Un cometa
+                brillante</label
+              >
+              <label
+                ><input type="radio" name="q2" value="b" /> Explosión de una
+                estrella</label
+              >
+              <label
+                ><input type="radio" name="q2" value="c" /> Un mini agujero
+                negro</label
+              >
+            </div>
+            <p class="feedback" data-for="q2"></p>
+          </div>
+
+          <div class="mission-card">
+            <h2>Pregunta 3</h2>
+            <p class="qtext">¿En qué galaxia vivimos?</p>
+            <div class="options">
+              <label
+                ><input type="radio" name="q3" value="a" /> Andrómeda</label
+              >
+              <label
+                ><input type="radio" name="q3" value="b" /> Vía Láctea</label
+              >
+              <label><input type="radio" name="q3" value="c" /> Sombrero</label>
+            </div>
+            <p class="feedback" data-for="q3"></p>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="checkBtn" class="btn">Verificar</button>
+            <button type="button" id="resetBtn" class="btn">Resetear</button>
+          </div>
+
+          <p class="result" id="result"></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
